@@ -1,0 +1,5 @@
+relationship_type,total_relationships,missing_sources,missing_destinations,multiple_sources,multiple_destinations,max_sources,max_destinations
+Directorship,845206,0,0,0,0,1,1
+Ownership,667853,0,0,0,0,1,1
+Representation,754867,0,0,0,0,1,1
+UnknownLink,42453,0,0,0,0,1,1

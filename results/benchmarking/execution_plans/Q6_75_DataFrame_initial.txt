@@ -1,0 +1,20 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [relationship_count#16425L DESC NULLS LAST, source_type#16409 ASC NULLS FIRST, relationship_type#16391 ASC NULLS FIRST, destination_type#16412 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(relationship_count#16425L DESC NULLS LAST, source_type#16409 ASC NULLS FIRST, relationship_type#16391 ASC NULLS FIRST, destination_type#16412 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=124224]
+      +- HashAggregate(keys=[source_type#16409, relationship_type#16391, destination_type#16412], functions=[count(1)], output=[source_type#16409, relationship_type#16391, destination_type#16412, relationship_count#16425L])
+         +- Exchange hashpartitioning(source_type#16409, relationship_type#16391, destination_type#16412, 16), ENSURE_REQUIREMENTS, [plan_id=124221]
+            +- HashAggregate(keys=[source_type#16409, relationship_type#16391, destination_type#16412], functions=[partial_count(1)], output=[source_type#16409, relationship_type#16391, destination_type#16412, count#16438L])
+               +- Project [relationship_type#16391, source_type#16409, destination_type#16412]
+                  +- BroadcastHashJoin [dst#16388], [dst#16411], Inner, BuildRight, false
+                     :- Project [dst#16388, relationship_type#16391, source_type#16409]
+                     :  +- BroadcastHashJoin [src#16389], [src#16408], Inner, BuildRight, false
+                     :     :- Filter (isnotnull(src#16389) AND isnotnull(dst#16388))
+                     :     :  +- FileScan parquet [dst#16388,src#16389,relationship_type#16391] Batched: true, DataFilters: [isnotnull(src#16389), isnotnull(dst#16388)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_workloads/scale_75/edges_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(src), IsNotNull(dst)], ReadSchema: struct<dst:string,src:string,relationship_type:string>
+                     :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=124212]
+                     :        +- Project [id#16378 AS src#16408, entity_type#16380 AS source_type#16409]
+                     :           +- Filter isnotnull(id#16378)
+                     :              +- FileScan parquet [id#16378,entity_type#16380] Batched: true, DataFilters: [isnotnull(id#16378)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_workloads/scale_75/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(id)], ReadSchema: struct<id:string,entity_type:string>
+                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=124216]
+                        +- Project [id#16414 AS dst#16411, entity_type#16416 AS destination_type#16412]
+                           +- Filter isnotnull(id#16414)
+                              +- FileScan parquet [id#16414,entity_type#16416] Batched: true, DataFilters: [isnotnull(id#16414)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_workloads/scale_75/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(id)], ReadSchema: struct<id:string,entity_type:string>

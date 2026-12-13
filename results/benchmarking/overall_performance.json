@@ -1,0 +1,10 @@
+{
+    "total_comparisons": 32,
+    "sql_lower_median": 18,
+    "dataframe_lower_median": 14,
+    "ties": 0,
+    "geometric_mean_sql_speedup": 1.0087201459592252,
+    "median_sql_speedup": 1.0194696809644448,
+    "minimum_sql_speedup": 0.7502759873511141,
+    "maximum_sql_speedup": 1.2772548352680353
+}

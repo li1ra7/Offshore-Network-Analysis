@@ -1,0 +1,4 @@
+entity_type,degree_list_size,pagerank_list_size,shared_ids,union_ids,jaccard
+Company,100,100,85,115,0.7391304347826086
+LegalEntity,100,100,0,200,0.0
+Organization,100,100,17,183,0.09289617486338798

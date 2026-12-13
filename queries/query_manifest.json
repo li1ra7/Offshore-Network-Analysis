@@ -1,0 +1,50 @@
+{
+    "Q1": {
+        "description": "Entity distribution by type",
+        "dataframe_function": "q1_dataframe",
+        "sql_file": "Q1.sql",
+        "validated": true
+    },
+    "Q2": {
+        "description": "Relationship distribution by type",
+        "dataframe_function": "q2_dataframe",
+        "sql_file": "Q2.sql",
+        "validated": true
+    },
+    "Q3": {
+        "description": "Offshore companies by jurisdiction",
+        "dataframe_function": "q3_dataframe",
+        "sql_file": "Q3.sql",
+        "validated": true
+    },
+    "Q4": {
+        "description": "Relationship distribution by leak source",
+        "dataframe_function": "q4_dataframe",
+        "sql_file": "Q4.sql",
+        "validated": true
+    },
+    "Q5": {
+        "description": "Top 100 entities by degree",
+        "dataframe_function": "q5_dataframe",
+        "sql_file": "Q5.sql",
+        "validated": true
+    },
+    "Q6": {
+        "description": "Entity-to-entity relationship patterns",
+        "dataframe_function": "q6_dataframe",
+        "sql_file": "Q6.sql",
+        "validated": true
+    },
+    "Q7": {
+        "description": "Entities with multiple relationship types",
+        "dataframe_function": "q7_dataframe",
+        "sql_file": "Q7.sql",
+        "validated": true
+    },
+    "Q8": {
+        "description": "Company jurisdiction connectivity",
+        "dataframe_function": "q8_dataframe",
+        "sql_file": "Q8.sql",
+        "validated": true
+    }
+}

@@ -1,0 +1,5 @@
+query_id,scale_pct,operator_counts_match
+Q6,75,True
+Q6,100,True
+Q8,75,True
+Q8,100,True

@@ -1,0 +1,4 @@
+entity_type,paired_entities,spearman_rho,degree_list_size,pagerank_list_size,shared_ids,union_ids,jaccard
+Company,815431,0.8126781881703194,100,100,85,115,0.7391304347826086
+LegalEntity,797884,0.00210723905901562,100,100,0,200,0.0
+Organization,962,0.2041851990132253,100,100,17,183,0.09289617486338798

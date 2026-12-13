@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "run_id": "reduced_20261213T212842419420Z_007a82be",
+  "mode": "reduced",
+  "spark_application_id": "local-1797197228515",
+  "environment": {
+    "spark": "4.0.1",
+    "master": "local[2]",
+    "driver_memory": "4g",
+    "shuffle_partitions": "16",
+    "adaptive_execution": "true",
+    "java": "17.0.21.1",
+    "scala": "2.13.16",
+    "graphframes": "0.10.1",
+    "python": "3.13.18",
+    "checkpoint_dir": "/content/graph_checkpoints"
+  },
+  "graph_manifest": "results/graph_construction/graph_manifest.json",
+  "graph_manifest_sha256": "50cc0fc42ca5f24aa442945727aa5bee82479fa84ffc9bfc17aed4788853cbe4",
+  "scales_percent": [
+    5,
+    10
+  ],
+  "hash_salt": 42,
+  "hash_buckets": 10000,
+  "workloads": {
+    "directed_degree": "directed",
+    "structural_degree": "structural_undirected",
+    "pagerank": "directed"
+  },
+  "warmups_per_workload_scale": 1,
+  "measured_trials_per_workload_scale": 3,
+  "input_storage": "MEMORY_AND_DISK",
+  "pagerank": {
+    "max_iterations": 20,
+    "reset_probability": 0.15
+  },
+  "components": {
+    "algorithm": "graphframes",
+    "checkpoint_interval": 2,
+    "max_iterations": 100,
+    "broadcast_threshold": 2147483647
+  },
+  "measured_executions": 18,
+  "warmup_executions": 6,
+  "figure": "figures/graph_benchmark/reduced_20261213T212842419420Z_007a82be/graph_scalability.png",
+  "tables": [
+    "results/graph_benchmark/reduced_20261213T212842419420Z_007a82be/workload_sizes.csv",
+    "results/graph_benchmark/reduced_20261213T212842419420Z_007a82be/trial_timings.csv",
+    "results/graph_benchmark/reduced_20261213T212842419420Z_007a82be/graph_benchmark_summary.csv"
+  ]
+}

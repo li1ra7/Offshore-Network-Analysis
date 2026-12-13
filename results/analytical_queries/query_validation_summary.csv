@@ -1,0 +1,9 @@
+query_id,dataframe_rows,sql_rows,dataframe_only_rows,sql_only_rows,results_match,validation_time_seconds
+Q1,3,3,0,0,True,8.383
+Q2,4,4,0,0,True,6.454
+Q3,52,52,0,0,True,12.585
+Q4,11,11,0,0,True,17.828
+Q5,100,100,0,0,True,98.423
+Q6,15,15,0,0,True,143.907
+Q7,100,100,0,0,True,170.739
+Q8,3,3,0,0,True,81.047

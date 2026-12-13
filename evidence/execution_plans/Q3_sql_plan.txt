@@ -1,0 +1,80 @@
+== Parsed Logical Plan ==
+CTE [expanded]
+:  +- 'SubqueryAlias expanded
+:     +- 'Project ['id, 'LOWER('TRIM('jurisdiction_value)) AS jurisdiction#364]
+:        +- 'Filter ('entity_type = Company)
+:           +- 'Generate 'EXPLODE('jurisdiction), false, j, ['jurisdiction_value]
+:              +- 'UnresolvedRelation [vertices_directed], [], false
++- 'Sort ['company_count DESC NULLS LAST, 'jurisdiction ASC NULLS FIRST], true
+   +- 'Aggregate ['jurisdiction], ['jurisdiction, 'COUNT(distinct 'id) AS company_count#363]
+      +- 'Filter (isnotnull('jurisdiction) AND NOT ('jurisdiction = ))
+         +- 'UnresolvedRelation [expanded], [], false
+
+== Analyzed Logical Plan ==
+jurisdiction: string, company_count: bigint
+WithCTE
+:- CTERelationDef 0, false
+:  +- SubqueryAlias expanded
+:     +- Project [id#0, lower(trim(jurisdiction_value#365, None)) AS jurisdiction#364]
+:        +- Filter (entity_type#2 = Company)
+:           +- Generate explode(jurisdiction#4), false, j, [jurisdiction_value#365]
+:              +- SubqueryAlias vertices_directed
+:                 +- View (`vertices_directed`, [id#0, name#1, entity_type#2, country#3, jurisdiction#4, publisher#5, incorporation_date#6, status#7, program#8, icij_id#9])
+:                    +- Relation [id#0,name#1,entity_type#2,country#3,jurisdiction#4,publisher#5,incorporation_date#6,status#7,program#8,icij_id#9] parquet
++- Sort [company_count#363L DESC NULLS LAST, jurisdiction#364 ASC NULLS FIRST], true
+   +- Aggregate [jurisdiction#364], [jurisdiction#364, count(distinct id#0) AS company_count#363L]
+      +- Filter (isnotnull(jurisdiction#364) AND NOT (jurisdiction#364 = ))
+         +- SubqueryAlias expanded
+            +- CTERelationRef 0, true, [id#0, jurisdiction#364], false, false
+
+== Optimized Logical Plan ==
+Sort [company_count#363L DESC NULLS LAST, jurisdiction#364 ASC NULLS FIRST], true
++- Aggregate [jurisdiction#364], [jurisdiction#364, count(distinct id#0) AS company_count#363L]
+   +- Project [id#0, lower(trim(jurisdiction_value#365, None)) AS jurisdiction#364]
+      +- Filter (isnotnull(lower(trim(jurisdiction_value#365, None))) AND NOT (lower(trim(jurisdiction_value#365, None)) = ))
+         +- Generate explode(jurisdiction#4), [1], false, j, [jurisdiction_value#365]
+            +- Project [id#0, jurisdiction#4]
+               +- Filter ((isnotnull(entity_type#2) AND (entity_type#2 = Company)) AND ((size(jurisdiction#4, false) > 0) AND isnotnull(jurisdiction#4)))
+                  +- Relation [id#0,name#1,entity_type#2,country#3,jurisdiction#4,publisher#5,incorporation_date#6,status#7,program#8,icij_id#9] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   ResultQueryStage 3
+   +- *(4) Sort [company_count#363L DESC NULLS LAST, jurisdiction#364 ASC NULLS FIRST], true, 0
+      +- AQEShuffleRead coalesced
+         +- ShuffleQueryStage 2
+            +- Exchange rangepartitioning(company_count#363L DESC NULLS LAST, jurisdiction#364 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=5964]
+               +- *(3) HashAggregate(keys=[jurisdiction#364], functions=[count(distinct id#0)], output=[jurisdiction#364, company_count#363L])
+                  +- AQEShuffleRead coalesced
+                     +- ShuffleQueryStage 1
+                        +- Exchange hashpartitioning(jurisdiction#364, 16), ENSURE_REQUIREMENTS, [plan_id=5934]
+                           +- *(2) HashAggregate(keys=[jurisdiction#364], functions=[partial_count(distinct id#0)], output=[jurisdiction#364, count#371L])
+                              +- *(2) HashAggregate(keys=[jurisdiction#364, id#0], functions=[], output=[jurisdiction#364, id#0])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(jurisdiction#364, id#0, 16), ENSURE_REQUIREMENTS, [plan_id=5885]
+                                          +- *(1) HashAggregate(keys=[jurisdiction#364, id#0], functions=[], output=[jurisdiction#364, id#0])
+                                             +- *(1) Project [id#0, lower(trim(jurisdiction_value#365, None)) AS jurisdiction#364]
+                                                +- *(1) Filter (isnotnull(lower(trim(jurisdiction_value#365, None))) AND NOT (lower(trim(jurisdiction_value#365, None)) = ))
+                                                   +- *(1) Generate explode(jurisdiction#4), [id#0], false, [jurisdiction_value#365]
+                                                      +- *(1) Project [id#0, jurisdiction#4]
+                                                         +- *(1) Filter (((isnotnull(entity_type#2) AND (entity_type#2 = Company)) AND (size(jurisdiction#4, false) > 0)) AND isnotnull(jurisdiction#4))
+                                                            +- *(1) ColumnarToRow
+                                                               +- FileScan parquet [id#0,entity_type#2,jurisdiction#4] Batched: true, DataFilters: [isnotnull(entity_type#2), (entity_type#2 = Company), (size(jurisdiction#4, false) > 0), isnotnul..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(entity_type), EqualTo(entity_type,Company), IsNotNull(jurisdiction)], ReadSchema: struct<id:string,entity_type:string,jurisdiction:array<string>>
++- == Initial Plan ==
+   Sort [company_count#363L DESC NULLS LAST, jurisdiction#364 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(company_count#363L DESC NULLS LAST, jurisdiction#364 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=5841]
+      +- HashAggregate(keys=[jurisdiction#364], functions=[count(distinct id#0)], output=[jurisdiction#364, company_count#363L])
+         +- Exchange hashpartitioning(jurisdiction#364, 16), ENSURE_REQUIREMENTS, [plan_id=5838]
+            +- HashAggregate(keys=[jurisdiction#364], functions=[partial_count(distinct id#0)], output=[jurisdiction#364, count#371L])
+               +- HashAggregate(keys=[jurisdiction#364, id#0], functions=[], output=[jurisdiction#364, id#0])
+                  +- Exchange hashpartitioning(jurisdiction#364, id#0, 16), ENSURE_REQUIREMENTS, [plan_id=5834]
+                     +- HashAggregate(keys=[jurisdiction#364, id#0], functions=[], output=[jurisdiction#364, id#0])
+                        +- Project [id#0, lower(trim(jurisdiction_value#365, None)) AS jurisdiction#364]
+                           +- Filter (isnotnull(lower(trim(jurisdiction_value#365, None))) AND NOT (lower(trim(jurisdiction_value#365, None)) = ))
+                              +- Generate explode(jurisdiction#4), [id#0], false, [jurisdiction_value#365]
+                                 +- Project [id#0, jurisdiction#4]
+                                    +- Filter (((isnotnull(entity_type#2) AND (entity_type#2 = Company)) AND (size(jurisdiction#4, false) > 0)) AND isnotnull(jurisdiction#4))
+                                       +- FileScan parquet [id#0,entity_type#2,jurisdiction#4] Batched: true, DataFilters: [isnotnull(entity_type#2), (entity_type#2 = Company), (size(jurisdiction#4, false) > 0), isnotnul..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(entity_type), EqualTo(entity_type,Company), IsNotNull(jurisdiction)], ReadSchema: struct<id:string,entity_type:string,jurisdiction:array<string>>
+

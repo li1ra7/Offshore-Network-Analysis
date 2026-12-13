@@ -1,0 +1,11 @@
+{
+    "directed_vertices": 1614277,
+    "directed_edges": 2310379,
+    "unique_directed_pairs": 1899004,
+    "undirected_vertices": 1595014,
+    "undirected_edges": 1899004,
+    "isolated_vertices": 19263,
+    "collapsed_edges": 411375,
+    "average_degree": 2.381175337645939,
+    "graph_density": 1.492887730473632e-06
+}

@@ -1,0 +1,30 @@
+{
+    "Q1": [
+        "vertices_directed"
+    ],
+    "Q2": [
+        "edges_directed"
+    ],
+    "Q3": [
+        "vertices_directed"
+    ],
+    "Q4": [
+        "edges_directed"
+    ],
+    "Q5": [
+        "vertices_structural",
+        "edges_undirected"
+    ],
+    "Q6": [
+        "vertices_directed",
+        "edges_directed"
+    ],
+    "Q7": [
+        "vertices_directed",
+        "edges_directed"
+    ],
+    "Q8": [
+        "vertices_directed",
+        "edges_directed"
+    ]
+}

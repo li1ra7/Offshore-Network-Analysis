@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "notebook": "06_Graph_Centrality_and_Connected_Components",
+  "run_id": "20261205T104329353619Z",
+  "graph_manifest": "results/graph_construction/graph_manifest.json",
+  "graph_manifest_sha256": "50cc0fc42ca5f24aa442945727aa5bee82479fa84ffc9bfc17aed4788853cbe4",
+  "environment": {
+    "spark": "4.0.1",
+    "master": "local[2]",
+    "driver_memory": "4g",
+    "shuffle_partitions": "16",
+    "adaptive_execution": "true",
+    "java": "17.0.21.1",
+    "scala": "2.13.16",
+    "graphframes": "0.10.1",
+    "python": "3.13.18",
+    "checkpoint_dir": "/content/graph_checkpoints"
+  },
+  "input_counts": {
+    "vertices_directed": 1614277,
+    "edges_directed": 2310379,
+    "vertices_structural": 1595014,
+    "edges_undirected": 1899004
+  },
+  "degree_validation": {
+    "directed_rows": 1614277,
+    "sum_in_degree": 2310379,
+    "sum_out_degree": 2310379,
+    "structural_rows": 1595014,
+    "sum_structural_degree": 3798008
+  },
+  "pagerank": {
+    "max_iterations": 20,
+    "reset_probability": 0.15,
+    "rows": 1614277,
+    "unique_ids": 1614277,
+    "invalid_scores": 0,
+    "min_score": 0.7038784239986068,
+    "max_score": 602.889467115418,
+    "score_sum": 1614277.000019691
+  },
+  "components": {
+    "algorithm": "graphframes",
+    "checkpoint_interval": 2,
+    "max_iterations": 100,
+    "broadcast_threshold": 2147483647,
+    "component_count": 98065,
+    "assigned_vertices": 1595014,
+    "largest_component_vertices": 310675,
+    "largest_component_share": 0.1947788546056649
+  },
+  "outputs": [
+    "results/graph_analytics/20261205T104329353619Z/centrality_top100_overlap.csv",
+    "results/graph_analytics/20261205T104329353619Z/component_membership.parquet",
+    "results/graph_analytics/20261205T104329353619Z/component_sizes.parquet",
+    "results/graph_analytics/20261205T104329353619Z/degree_directed.parquet",
+    "results/graph_analytics/20261205T104329353619Z/degree_directed_top100.csv",
+    "results/graph_analytics/20261205T104329353619Z/degree_directed_top100_by_entity_type.csv",
+    "results/graph_analytics/20261205T104329353619Z/degree_structural.parquet",
+    "results/graph_analytics/20261205T104329353619Z/degree_structural_top100.csv",
+    "results/graph_analytics/20261205T104329353619Z/degree_structural_top100_by_entity_type.csv",
+    "results/graph_analytics/20261205T104329353619Z/largest_components_top100.csv",
+    "results/graph_analytics/20261205T104329353619Z/pagerank_directed.parquet",
+    "results/graph_analytics/20261205T104329353619Z/pagerank_directed_top100.csv",
+    "results/graph_analytics/20261205T104329353619Z/pagerank_directed_top100_by_entity_type.csv"
+  ],
+  "figure": "figures/graph_analytics/20261205T104329353619Z/largest_components.png"
+}

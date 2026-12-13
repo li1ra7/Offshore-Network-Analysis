@@ -1,0 +1,19 @@
+{
+    "total_records": 3924656,
+    "valid_records": 3924656,
+    "invalid_records": 0,
+    "schema_categories": 7,
+    "candidate_entity_records": 1614277,
+    "candidate_relationship_records": 2310379,
+    "entity_percentage": 41.1317,
+    "relationship_percentage": 58.8683,
+    "schema_distribution": {
+        "LegalEntity": 797884,
+        "Directorship": 845206,
+        "Ownership": 667853,
+        "Company": 815431,
+        "Representation": 754867,
+        "UnknownLink": 42453,
+        "Organization": 962
+    }
+}

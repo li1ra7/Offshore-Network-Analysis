@@ -1,0 +1,7 @@
+filename,size_kib,export_dpi,status
+01_full_scale_runtime_comparison.png,104.35,300,VERIFIED
+02_query_runtime_scalability.png,529.43,300,VERIFIED
+03_relative_speedup_heatmap.png,247.43,300,VERIFIED
+04_normalized_runtime_growth.png,106.16,300,VERIFIED
+05_execution_time_variability.png,385.35,300,VERIFIED
+06_logical_throughput.png,552.01,300,VERIFIED

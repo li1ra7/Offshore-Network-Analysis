@@ -1,0 +1,42 @@
+== Parsed Logical Plan ==
+'Sort ['entity_count DESC NULLS LAST, 'entity_type ASC NULLS FIRST], true
++- 'Aggregate ['entity_type], ['entity_type, 'COUNT(1) AS entity_count#121]
+   +- 'UnresolvedRelation [vertices_directed], [], false
+
+== Analyzed Logical Plan ==
+entity_type: string, entity_count: bigint
+Sort [entity_count#121L DESC NULLS LAST, entity_type#2 ASC NULLS FIRST], true
++- Aggregate [entity_type#2], [entity_type#2, count(1) AS entity_count#121L]
+   +- SubqueryAlias vertices_directed
+      +- View (`vertices_directed`, [id#0, name#1, entity_type#2, country#3, jurisdiction#4, publisher#5, incorporation_date#6, status#7, program#8, icij_id#9])
+         +- Relation [id#0,name#1,entity_type#2,country#3,jurisdiction#4,publisher#5,incorporation_date#6,status#7,program#8,icij_id#9] parquet
+
+== Optimized Logical Plan ==
+Sort [entity_count#121L DESC NULLS LAST, entity_type#2 ASC NULLS FIRST], true
++- Aggregate [entity_type#2], [entity_type#2, count(1) AS entity_count#121L]
+   +- Project [entity_type#2]
+      +- Relation [id#0,name#1,entity_type#2,country#3,jurisdiction#4,publisher#5,incorporation_date#6,status#7,program#8,icij_id#9] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   ResultQueryStage 2
+   +- *(3) Sort [entity_count#121L DESC NULLS LAST, entity_type#2 ASC NULLS FIRST], true, 0
+      +- AQEShuffleRead coalesced
+         +- ShuffleQueryStage 1
+            +- Exchange rangepartitioning(entity_count#121L DESC NULLS LAST, entity_type#2 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=3179]
+               +- *(2) HashAggregate(keys=[entity_type#2], functions=[count(1)], output=[entity_type#2, entity_count#121L])
+                  +- AQEShuffleRead coalesced
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(entity_type#2, 16), ENSURE_REQUIREMENTS, [plan_id=3151]
+                           +- *(1) HashAggregate(keys=[entity_type#2], functions=[partial_count(1)], output=[entity_type#2, count#126L])
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [entity_type#2] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<entity_type:string>
++- == Initial Plan ==
+   Sort [entity_count#121L DESC NULLS LAST, entity_type#2 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(entity_count#121L DESC NULLS LAST, entity_type#2 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=1614]
+      +- HashAggregate(keys=[entity_type#2], functions=[count(1)], output=[entity_type#2, entity_count#121L])
+         +- Exchange hashpartitioning(entity_type#2, 16), ENSURE_REQUIREMENTS, [plan_id=1611]
+            +- HashAggregate(keys=[entity_type#2], functions=[partial_count(1)], output=[entity_type#2, count#126L])
+               +- FileScan parquet [entity_type#2] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<entity_type:string>
+

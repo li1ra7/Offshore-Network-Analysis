@@ -1,0 +1,14 @@
+{
+    "total_queries": 8,
+    "workload_scales": [
+        25,
+        50,
+        75,
+        100
+    ],
+    "total_validation_checks": 32,
+    "passed_checks": 32,
+    "failed_checks": 0,
+    "success_rate_pct": 100.0,
+    "all_results_match": true
+}

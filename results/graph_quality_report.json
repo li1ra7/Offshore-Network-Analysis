@@ -1,0 +1,24 @@
+{
+    "candidate_vertices": 1614277,
+    "extracted_edges": 2310379,
+    "edge_quality": {
+        "total_edges": 2310379,
+        "invalid_sources": 0,
+        "invalid_destinations": 0,
+        "self_loops": 0
+    },
+    "referential_integrity": {
+        "total_edges": 2310379,
+        "missing_source_vertices": 0,
+        "missing_destination_vertices": 0,
+        "edges_with_missing_vertices": 0,
+        "valid_edges": 2310379
+    },
+    "parallel_relationships": {
+        "pairs_with_multiple_edges": 218252,
+        "relationships_in_parallel_pairs": 629627,
+        "additional_parallel_edges": 411375,
+        "max_relationships_per_pair": 7,
+        "pairs_with_multiple_relationship_types": 176909
+    }
+}

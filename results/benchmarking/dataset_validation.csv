@@ -1,0 +1,5 @@
+dataset,expected_records,actual_records,partitions,validation_passed
+vertices_directed,1614277,1614277,2,True
+edges_directed,2310379,2310379,2,True
+vertices_structural,1595014,1595014,2,True
+edges_undirected,1899004,1899004,2,True

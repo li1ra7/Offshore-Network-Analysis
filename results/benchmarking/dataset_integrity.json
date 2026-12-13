@@ -1,0 +1,18 @@
+{
+    "vertices_directed": {
+        "parquet_files": 8,
+        "checksum_match": true
+    },
+    "edges_directed": {
+        "parquet_files": 8,
+        "checksum_match": true
+    },
+    "vertices_structural": {
+        "parquet_files": 8,
+        "checksum_match": true
+    },
+    "edges_undirected": {
+        "parquet_files": 8,
+        "checksum_match": true
+    }
+}

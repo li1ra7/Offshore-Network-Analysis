@@ -1,0 +1,42 @@
+== Parsed Logical Plan ==
+'Sort ['relationship_count DESC NULLS LAST, 'relationship_type ASC NULLS FIRST], true
++- 'Aggregate ['relationship_type], ['relationship_type, 'COUNT(1) AS relationship_count#221]
+   +- 'UnresolvedRelation [edges_directed], [], false
+
+== Analyzed Logical Plan ==
+relationship_type: string, relationship_count: bigint
+Sort [relationship_count#221L DESC NULLS LAST, relationship_type#27 ASC NULLS FIRST], true
++- Aggregate [relationship_type#27], [relationship_type#27, count(1) AS relationship_count#221L]
+   +- SubqueryAlias edges_directed
+      +- View (`edges_directed`, [dst#24, src#25, relationship_id#26, relationship_type#27, role#28, publisher#29, start_date#30, end_date#31])
+         +- Relation [dst#24,src#25,relationship_id#26,relationship_type#27,role#28,publisher#29,start_date#30,end_date#31] parquet
+
+== Optimized Logical Plan ==
+Sort [relationship_count#221L DESC NULLS LAST, relationship_type#27 ASC NULLS FIRST], true
++- Aggregate [relationship_type#27], [relationship_type#27, count(1) AS relationship_count#221L]
+   +- Project [relationship_type#27]
+      +- Relation [dst#24,src#25,relationship_id#26,relationship_type#27,role#28,publisher#29,start_date#30,end_date#31] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   ResultQueryStage 2
+   +- *(3) Sort [relationship_count#221L DESC NULLS LAST, relationship_type#27 ASC NULLS FIRST], true, 0
+      +- AQEShuffleRead coalesced
+         +- ShuffleQueryStage 1
+            +- Exchange rangepartitioning(relationship_count#221L DESC NULLS LAST, relationship_type#27 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=3244]
+               +- *(2) HashAggregate(keys=[relationship_type#27], functions=[count(1)], output=[relationship_type#27, relationship_count#221L])
+                  +- AQEShuffleRead coalesced
+                     +- ShuffleQueryStage 0
+                        +- Exchange hashpartitioning(relationship_type#27, 16), ENSURE_REQUIREMENTS, [plan_id=3216]
+                           +- *(1) HashAggregate(keys=[relationship_type#27], functions=[partial_count(1)], output=[relationship_type#27, count#226L])
+                              +- *(1) ColumnarToRow
+                                 +- FileScan parquet [relationship_type#27] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/edges_directed.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<relationship_type:string>
++- == Initial Plan ==
+   Sort [relationship_count#221L DESC NULLS LAST, relationship_type#27 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(relationship_count#221L DESC NULLS LAST, relationship_type#27 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=3132]
+      +- HashAggregate(keys=[relationship_type#27], functions=[count(1)], output=[relationship_type#27, relationship_count#221L])
+         +- Exchange hashpartitioning(relationship_type#27, 16), ENSURE_REQUIREMENTS, [plan_id=3129]
+            +- HashAggregate(keys=[relationship_type#27], functions=[partial_count(1)], output=[relationship_type#27, count#226L])
+               +- FileScan parquet [relationship_type#27] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/edges_directed.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<relationship_type:string>
+

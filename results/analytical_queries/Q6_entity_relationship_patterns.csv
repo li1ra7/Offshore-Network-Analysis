@@ -1,0 +1,16 @@
+source_type,relationship_type,destination_type,relationship_count
+LegalEntity,Directorship,Company,842889
+LegalEntity,Representation,Company,718462
+LegalEntity,Ownership,Company,665931
+LegalEntity,UnknownLink,Company,40846
+Company,Representation,Company,36400
+Company,Ownership,Company,1855
+LegalEntity,Directorship,Organization,1792
+Organization,UnknownLink,Company,1578
+Company,Directorship,Company,398
+Organization,Directorship,Company,127
+Organization,Ownership,Company,67
+Company,UnknownLink,Company,19
+LegalEntity,UnknownLink,Organization,9
+Organization,Representation,Company,5
+LegalEntity,UnknownLink,LegalEntity,1

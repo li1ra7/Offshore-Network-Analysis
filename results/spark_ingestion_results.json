@@ -1,0 +1,10 @@
+{
+    "python_record_count": 3924656,
+    "spark_record_count": 3924656,
+    "record_counts_match": true,
+    "schema_counts_match": true,
+    "spark_count_time_seconds": 28.84,
+    "input_partitions": 14,
+    "spark_version": "4.0.1",
+    "validation_status": "PASSED"
+}

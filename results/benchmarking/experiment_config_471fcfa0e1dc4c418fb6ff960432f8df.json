@@ -1,0 +1,26 @@
+{
+    "session_id": "471fcfa0e1dc4c418fb6ff960432f8df",
+    "timestamp_utc": "2026-11-30T13:31:33.830327+00:00",
+    "spark_version": "4.0.1",
+    "spark_master": "local[2]",
+    "python_version": "3.13.18",
+    "java_version": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)",
+    "operating_system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "logical_cpus": 2,
+    "total_ram_gib": 12.67,
+    "driver_memory": "4g",
+    "shuffle_partitions": "16",
+    "adaptive_execution": "true",
+    "workload_scales": [
+        25,
+        50,
+        75,
+        100
+    ],
+    "measured_trials": 5,
+    "warmup_trials": 1,
+    "sampling_seed": 42,
+    "hash_buckets": 10000,
+    "sampling_method": "Deterministic xxhash64",
+    "primary_metric": "Median execution time"
+}

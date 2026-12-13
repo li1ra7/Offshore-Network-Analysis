@@ -1,0 +1,35 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [relationship_count#16475L DESC NULLS LAST, source_jurisdiction#16459 ASC NULLS FIRST, destination_jurisdiction#16461 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(relationship_count#16475L DESC NULLS LAST, source_jurisdiction#16459 ASC NULLS FIRST, destination_jurisdiction#16461 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=124859]
+      +- HashAggregate(keys=[source_jurisdiction#16459, destination_jurisdiction#16461], functions=[count(distinct relationship_id#16390)], output=[source_jurisdiction#16459, destination_jurisdiction#16461, connection_type#16487, relationship_count#16475L])
+         +- Exchange hashpartitioning(source_jurisdiction#16459, destination_jurisdiction#16461, 16), ENSURE_REQUIREMENTS, [plan_id=124856]
+            +- HashAggregate(keys=[source_jurisdiction#16459, destination_jurisdiction#16461], functions=[partial_count(distinct relationship_id#16390)], output=[source_jurisdiction#16459, destination_jurisdiction#16461, count#16490L])
+               +- HashAggregate(keys=[source_jurisdiction#16459, destination_jurisdiction#16461, relationship_id#16390], functions=[], output=[source_jurisdiction#16459, destination_jurisdiction#16461, relationship_id#16390])
+                  +- Exchange hashpartitioning(source_jurisdiction#16459, destination_jurisdiction#16461, relationship_id#16390, 16), ENSURE_REQUIREMENTS, [plan_id=124852]
+                     +- HashAggregate(keys=[source_jurisdiction#16459, destination_jurisdiction#16461, relationship_id#16390], functions=[], output=[source_jurisdiction#16459, destination_jurisdiction#16461, relationship_id#16390])
+                        +- Project [relationship_id#16390, source_jurisdiction#16459, destination_jurisdiction#16461]
+                           +- BroadcastHashJoin [dst#16388], [dst#16460], Inner, BuildRight, false
+                              :- Project [dst#16388, relationship_id#16390, source_jurisdiction#16459]
+                              :  +- BroadcastHashJoin [src#16389], [src#16458], Inner, BuildRight, false
+                              :     :- Filter (isnotnull(src#16389) AND isnotnull(dst#16388))
+                              :     :  +- FileScan parquet [dst#16388,src#16389,relationship_id#16390] Batched: true, DataFilters: [isnotnull(src#16389), isnotnull(dst#16388)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_workloads/scale_75/edges_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(src), IsNotNull(dst)], ReadSchema: struct<dst:string,src:string,relationship_id:string>
+                              :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=124841]
+                              :        +- HashAggregate(keys=[id#16378, jurisdiction#16457], functions=[], output=[src#16458, source_jurisdiction#16459])
+                              :           +- Exchange hashpartitioning(id#16378, jurisdiction#16457, 16), ENSURE_REQUIREMENTS, [plan_id=124838]
+                              :              +- HashAggregate(keys=[id#16378, jurisdiction#16457], functions=[], output=[id#16378, jurisdiction#16457])
+                              :                 +- Project [id#16378, lower(trim(jurisdiction#16456, None)) AS jurisdiction#16457]
+                              :                    +- Filter (isnotnull(lower(trim(jurisdiction#16456, None))) AND NOT (lower(trim(jurisdiction#16456, None)) = ))
+                              :                       +- Generate explode(jurisdiction#16382), [id#16378], false, [jurisdiction#16456]
+                              :                          +- Project [id#16378, jurisdiction#16382]
+                              :                             +- Filter ((((isnotnull(entity_type#16380) AND (entity_type#16380 = Company)) AND (size(jurisdiction#16382, false) > 0)) AND isnotnull(jurisdiction#16382)) AND isnotnull(id#16378))
+                              :                                +- FileScan parquet [id#16378,entity_type#16380,jurisdiction#16382] Batched: true, DataFilters: [isnotnull(entity_type#16380), (entity_type#16380 = Company), (size(jurisdiction#16382, false) > ..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_workloads/scale_75/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(entity_type), EqualTo(entity_type,Company), IsNotNull(jurisdiction), IsNotNull(id)], ReadSchema: struct<id:string,entity_type:string,jurisdiction:array<string>>
+                              +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=124847]
+                                 +- HashAggregate(keys=[id#16462, jurisdiction#16473], functions=[], output=[dst#16460, destination_jurisdiction#16461])
+                                    +- Exchange hashpartitioning(id#16462, jurisdiction#16473, 16), ENSURE_REQUIREMENTS, [plan_id=124844]
+                                       +- HashAggregate(keys=[id#16462, jurisdiction#16473], functions=[], output=[id#16462, jurisdiction#16473])
+                                          +- Project [id#16462, lower(trim(jurisdiction#16472, None)) AS jurisdiction#16473]
+                                             +- Filter (isnotnull(lower(trim(jurisdiction#16472, None))) AND NOT (lower(trim(jurisdiction#16472, None)) = ))
+                                                +- Generate explode(jurisdiction#16466), [id#16462], false, [jurisdiction#16472]
+                                                   +- Project [id#16462, jurisdiction#16466]
+                                                      +- Filter ((((isnotnull(entity_type#16464) AND (entity_type#16464 = Company)) AND (size(jurisdiction#16466, false) > 0)) AND isnotnull(jurisdiction#16466)) AND isnotnull(id#16462))
+                                                         +- FileScan parquet [id#16462,entity_type#16464,jurisdiction#16466] Batched: true, DataFilters: [isnotnull(entity_type#16464), (entity_type#16464 = Company), (size(jurisdiction#16466, false) > ..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_workloads/scale_75/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(entity_type), EqualTo(entity_type,Company), IsNotNull(jurisdiction), IsNotNull(id)], ReadSchema: struct<id:string,entity_type:string,jurisdiction:array<string>>

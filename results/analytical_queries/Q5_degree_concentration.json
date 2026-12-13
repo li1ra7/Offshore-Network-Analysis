@@ -1,0 +1,9 @@
+{
+    "total_vertices": 1595014,
+    "degree_one_vertices": 1103600,
+    "degree_at_most_three": 1411665,
+    "degree_at_least_100": 1365,
+    "degree_at_least_1000": 107,
+    "top100_degree_sum": 338986,
+    "top100_degree_share_pct": 8.9254
+}

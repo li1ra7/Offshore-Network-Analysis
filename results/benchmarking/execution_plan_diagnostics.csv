@@ -1,0 +1,9 @@
+query_id,scale_pct,implementation,diagnostic_time_seconds,output_rows,aqe_final_plan,BroadcastHashJoin,SortMergeJoin,ShuffledHashJoin,BroadcastNestedLoopJoin,BroadcastExchange,Exchange,HashAggregate,SortAggregate,AQEShuffleRead,AdaptiveSparkPlan
+Q6,75,DataFrame,3.872786138000265,15,True,2,0,0,0,2,2,2,0,2,0
+Q6,75,SQL,4.250956701999712,15,True,2,0,0,0,2,2,2,0,2,0
+Q8,75,DataFrame,4.204746566000722,2,True,2,0,0,0,2,4,6,0,4,0
+Q8,75,SQL,3.1305675020003036,2,True,2,0,0,0,2,4,6,0,4,0
+Q6,100,DataFrame,19.755809367000438,15,True,0,2,0,0,0,6,2,0,6,0
+Q6,100,SQL,18.950169911000557,15,True,0,2,0,0,0,6,2,0,6,0
+Q8,100,DataFrame,11.096683267999651,3,True,1,1,0,0,1,8,6,0,8,0
+Q8,100,SQL,10.941129447000094,3,True,1,1,0,0,1,8,6,0,8,0

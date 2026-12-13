@@ -1,0 +1,10 @@
+pyspark==4.0.1
+graphframes-py==0.10.1
+pandas
+numpy
+matplotlib
+scipy
+pyarrow
+psutil
+requests
+ipykernel

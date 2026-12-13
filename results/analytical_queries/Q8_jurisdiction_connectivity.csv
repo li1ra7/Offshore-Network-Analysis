@@ -1,0 +1,4 @@
+source_jurisdiction,destination_jurisdiction,connection_type,relationship_count
+aw,aw,Within jurisdiction,5
+bm,mt,Cross jurisdiction,2
+bm,bb,Cross jurisdiction,1

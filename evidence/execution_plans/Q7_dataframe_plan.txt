@@ -1,0 +1,113 @@
+== Parsed Logical Plan ==
+GlobalLimit 100
++- LocalLimit 100
+   +- Sort [distinct_relationship_types#1407L DESC NULLS LAST, total_relationships#1408L DESC NULLS LAST, id#1396 ASC NULLS FIRST], true
+      +- Project [id#1396, name#1, entity_type#2, distinct_relationship_types#1407L, total_relationships#1408L, relationship_types#1409]
+         +- Project [id#1396, distinct_relationship_types#1407L, total_relationships#1408L, relationship_types#1409, name#1, entity_type#2]
+            +- Join Inner, (id#1396 = id#0)
+               :- Filter (distinct_relationship_types#1407L > cast(1 as bigint))
+               :  +- Aggregate [id#1396], [id#1396, count(distinct relationship_type#27) AS distinct_relationship_types#1407L, count(1) AS total_relationships#1408L, sort_array(collect_set(relationship_type#27, 0, 0), true) AS relationship_types#1409]
+               :     +- Union false, false
+               :        :- Project [src#25 AS id#1396, relationship_type#27]
+               :        :  +- Relation [dst#24,src#25,relationship_id#26,relationship_type#27,role#28,publisher#29,start_date#30,end_date#31] parquet
+               :        +- Project [dst#1398 AS id#1397, relationship_type#1401]
+               :           +- Relation [dst#1398,src#1399,relationship_id#1400,relationship_type#1401,role#1402,publisher#1403,start_date#1404,end_date#1405] parquet
+               +- Project [id#0, name#1, entity_type#2]
+                  +- Relation [id#0,name#1,entity_type#2,country#3,jurisdiction#4,publisher#5,incorporation_date#6,status#7,program#8,icij_id#9] parquet
+
+== Analyzed Logical Plan ==
+id: string, name: string, entity_type: string, distinct_relationship_types: bigint, total_relationships: bigint, relationship_types: array<string>
+GlobalLimit 100
++- LocalLimit 100
+   +- Sort [distinct_relationship_types#1407L DESC NULLS LAST, total_relationships#1408L DESC NULLS LAST, id#1396 ASC NULLS FIRST], true
+      +- Project [id#1396, name#1, entity_type#2, distinct_relationship_types#1407L, total_relationships#1408L, relationship_types#1409]
+         +- Project [id#1396, distinct_relationship_types#1407L, total_relationships#1408L, relationship_types#1409, name#1, entity_type#2]
+            +- Join Inner, (id#1396 = id#0)
+               :- Filter (distinct_relationship_types#1407L > cast(1 as bigint))
+               :  +- Aggregate [id#1396], [id#1396, count(distinct relationship_type#27) AS distinct_relationship_types#1407L, count(1) AS total_relationships#1408L, sort_array(collect_set(relationship_type#27, 0, 0), true) AS relationship_types#1409]
+               :     +- Union false, false
+               :        :- Project [src#25 AS id#1396, relationship_type#27]
+               :        :  +- Relation [dst#24,src#25,relationship_id#26,relationship_type#27,role#28,publisher#29,start_date#30,end_date#31] parquet
+               :        +- Project [dst#1398 AS id#1397, relationship_type#1401]
+               :           +- Relation [dst#1398,src#1399,relationship_id#1400,relationship_type#1401,role#1402,publisher#1403,start_date#1404,end_date#1405] parquet
+               +- Project [id#0, name#1, entity_type#2]
+                  +- Relation [id#0,name#1,entity_type#2,country#3,jurisdiction#4,publisher#5,incorporation_date#6,status#7,program#8,icij_id#9] parquet
+
+== Optimized Logical Plan ==
+GlobalLimit 100
++- LocalLimit 100
+   +- Sort [distinct_relationship_types#1407L DESC NULLS LAST, total_relationships#1408L DESC NULLS LAST, id#1396 ASC NULLS FIRST], true
+      +- Project [id#1396, name#1, entity_type#2, distinct_relationship_types#1407L, total_relationships#1408L, relationship_types#1409]
+         +- Join Inner, (id#1396 = id#0)
+            :- Filter (distinct_relationship_types#1407L > 1)
+            :  +- Aggregate [id#1396], [id#1396, count(distinct relationship_type#27) AS distinct_relationship_types#1407L, count(1) AS total_relationships#1408L, sort_array(collect_set(relationship_type#27, 0, 0), true) AS relationship_types#1409]
+            :     +- Union false, false
+            :        :- Project [src#25 AS id#1396, relationship_type#27]
+            :        :  +- Filter isnotnull(src#25)
+            :        :     +- Relation [dst#24,src#25,relationship_id#26,relationship_type#27,role#28,publisher#29,start_date#30,end_date#31] parquet
+            :        +- Project [dst#1398 AS id#1397, relationship_type#1401]
+            :           +- Filter isnotnull(dst#1398)
+            :              +- Relation [dst#1398,src#1399,relationship_id#1400,relationship_type#1401,role#1402,publisher#1403,start_date#1404,end_date#1405] parquet
+            +- Project [id#0, name#1, entity_type#2]
+               +- Filter isnotnull(id#0)
+                  +- Relation [id#0,name#1,entity_type#2,country#3,jurisdiction#4,publisher#5,incorporation_date#6,status#7,program#8,icij_id#9] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   ResultQueryStage 4
+   +- TakeOrderedAndProject(limit=100, orderBy=[distinct_relationship_types#1407L DESC NULLS LAST,total_relationships#1408L DESC NULLS LAST,id#1396 ASC NULLS FIRST], output=[id#1396,name#1,entity_type#2,distinct_relationship_types#1407L,total_relationships#1408L,relationship_types#1409])
+      +- *(6) Project [id#1396, name#1, entity_type#2, distinct_relationship_types#1407L, total_relationships#1408L, relationship_types#1409]
+         +- *(6) SortMergeJoin [id#1396], [id#0], Inner
+            :- *(4) Sort [id#1396 ASC NULLS FIRST], false, 0
+            :  +- *(4) Filter (distinct_relationship_types#1407L > 1)
+            :     +- ObjectHashAggregate(keys=[id#1396], functions=[count(1), collect_set(relationship_type#27, 0, 0), count(distinct relationship_type#27)], output=[id#1396, distinct_relationship_types#1407L, total_relationships#1408L, relationship_types#1409])
+            :        +- AQEShuffleRead coalesced
+            :           +- ShuffleQueryStage 2
+            :              +- Exchange hashpartitioning(id#1396, 16), ENSURE_REQUIREMENTS, [plan_id=24717]
+            :                 +- ObjectHashAggregate(keys=[id#1396], functions=[merge_count(1), merge_collect_set(relationship_type#27, 0, 0), partial_count(distinct relationship_type#27)], output=[id#1396, count#1422L, buf#1424, count#1427L])
+            :                    +- ObjectHashAggregate(keys=[id#1396, relationship_type#27], functions=[merge_count(1), merge_collect_set(relationship_type#27, 0, 0)], output=[id#1396, relationship_type#27, count#1422L, buf#1424])
+            :                       +- AQEShuffleRead coalesced
+            :                          +- ShuffleQueryStage 0
+            :                             +- Exchange hashpartitioning(id#1396, relationship_type#27, 16), ENSURE_REQUIREMENTS, [plan_id=24636]
+            :                                +- ObjectHashAggregate(keys=[id#1396, relationship_type#27], functions=[partial_count(1), partial_collect_set(relationship_type#27, 0, 0)], output=[id#1396, relationship_type#27, count#1422L, buf#1424])
+            :                                   +- Union
+            :                                      :- *(1) Project [src#25 AS id#1396, relationship_type#27]
+            :                                      :  +- *(1) Filter isnotnull(src#25)
+            :                                      :     +- *(1) ColumnarToRow
+            :                                      :        +- FileScan parquet [src#25,relationship_type#27] Batched: true, DataFilters: [isnotnull(src#25)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/edges_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:string,relationship_type:string>
+            :                                      +- *(2) Project [dst#1398 AS id#1397, relationship_type#1401]
+            :                                         +- *(2) Filter isnotnull(dst#1398)
+            :                                            +- *(2) ColumnarToRow
+            :                                               +- FileScan parquet [dst#1398,relationship_type#1401] Batched: true, DataFilters: [isnotnull(dst#1398)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/edges_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(dst)], ReadSchema: struct<dst:string,relationship_type:string>
+            +- *(5) Sort [id#0 ASC NULLS FIRST], false, 0
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 1
+                     +- Exchange hashpartitioning(id#0, 16), ENSURE_REQUIREMENTS, [plan_id=24675]
+                        +- *(3) Filter isnotnull(id#0)
+                           +- *(3) ColumnarToRow
+                              +- FileScan parquet [id#0,name#1,entity_type#2] Batched: true, DataFilters: [isnotnull(id#0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(id)], ReadSchema: struct<id:string,name:string,entity_type:string>
++- == Initial Plan ==
+   TakeOrderedAndProject(limit=100, orderBy=[distinct_relationship_types#1407L DESC NULLS LAST,total_relationships#1408L DESC NULLS LAST,id#1396 ASC NULLS FIRST], output=[id#1396,name#1,entity_type#2,distinct_relationship_types#1407L,total_relationships#1408L,relationship_types#1409])
+   +- Project [id#1396, name#1, entity_type#2, distinct_relationship_types#1407L, total_relationships#1408L, relationship_types#1409]
+      +- SortMergeJoin [id#1396], [id#0], Inner
+         :- Sort [id#1396 ASC NULLS FIRST], false, 0
+         :  +- Filter (distinct_relationship_types#1407L > 1)
+         :     +- ObjectHashAggregate(keys=[id#1396], functions=[count(1), collect_set(relationship_type#27, 0, 0), count(distinct relationship_type#27)], output=[id#1396, distinct_relationship_types#1407L, total_relationships#1408L, relationship_types#1409])
+         :        +- Exchange hashpartitioning(id#1396, 16), ENSURE_REQUIREMENTS, [plan_id=24583]
+         :           +- ObjectHashAggregate(keys=[id#1396], functions=[merge_count(1), merge_collect_set(relationship_type#27, 0, 0), partial_count(distinct relationship_type#27)], output=[id#1396, count#1422L, buf#1424, count#1427L])
+         :              +- ObjectHashAggregate(keys=[id#1396, relationship_type#27], functions=[merge_count(1), merge_collect_set(relationship_type#27, 0, 0)], output=[id#1396, relationship_type#27, count#1422L, buf#1424])
+         :                 +- Exchange hashpartitioning(id#1396, relationship_type#27, 16), ENSURE_REQUIREMENTS, [plan_id=24579]
+         :                    +- ObjectHashAggregate(keys=[id#1396, relationship_type#27], functions=[partial_count(1), partial_collect_set(relationship_type#27, 0, 0)], output=[id#1396, relationship_type#27, count#1422L, buf#1424])
+         :                       +- Union
+         :                          :- Project [src#25 AS id#1396, relationship_type#27]
+         :                          :  +- Filter isnotnull(src#25)
+         :                          :     +- FileScan parquet [src#25,relationship_type#27] Batched: true, DataFilters: [isnotnull(src#25)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/edges_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(src)], ReadSchema: struct<src:string,relationship_type:string>
+         :                          +- Project [dst#1398 AS id#1397, relationship_type#1401]
+         :                             +- Filter isnotnull(dst#1398)
+         :                                +- FileScan parquet [dst#1398,relationship_type#1401] Batched: true, DataFilters: [isnotnull(dst#1398)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/edges_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(dst)], ReadSchema: struct<dst:string,relationship_type:string>
+         +- Sort [id#0 ASC NULLS FIRST], false, 0
+            +- Exchange hashpartitioning(id#0, 16), ENSURE_REQUIREMENTS, [plan_id=24588]
+               +- Filter isnotnull(id#0)
+                  +- FileScan parquet [id#0,name#1,entity_type#2] Batched: true, DataFilters: [isnotnull(id#0)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/vertices_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(id)], ReadSchema: struct<id:string,name:string,entity_type:string>
+

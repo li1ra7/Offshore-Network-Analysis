@@ -1,0 +1,15 @@
+{
+    "timestamp": "2026-11-30T14:03:11.230135+00:00",
+    "environment": "Google Colab CPU",
+    "operating_system": "Linux",
+    "python_version": "3.13.18",
+    "spark_version": "4.0.1",
+    "java_version": "17.0.21.1",
+    "cpu_cores": 2,
+    "total_ram_gib": 12.67,
+    "spark_master": "local[2]",
+    "default_parallelism": 2,
+    "driver_memory": "4g",
+    "shuffle_partitions": "16",
+    "adaptive_execution": "true"
+}

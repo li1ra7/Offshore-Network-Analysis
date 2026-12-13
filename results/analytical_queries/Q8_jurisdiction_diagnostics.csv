@@ -1,0 +1,4 @@
+source_known,destination_known,relationship_count,percentage
+True,True,8,0.02068680182043856
+False,True,38630,99.89139429044269
+False,False,34,0.08791890773686388

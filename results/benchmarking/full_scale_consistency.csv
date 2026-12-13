@@ -1,0 +1,9 @@
+query_id,notebook03_rows,notebook04_rows,row_count_match
+Q1,3,3,True
+Q2,4,4,True
+Q3,52,52,True
+Q4,11,11,True
+Q5,100,100,True
+Q6,15,15,True
+Q7,100,100,True
+Q8,3,3,True

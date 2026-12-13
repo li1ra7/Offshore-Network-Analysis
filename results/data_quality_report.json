@@ -1,0 +1,60 @@
+{
+    "raw_data_quality": {
+        "total_records": 3924656,
+        "missing_ids": 0,
+        "missing_schemas": 0,
+        "missing_captions": 0,
+        "null_properties": 0,
+        "empty_properties": 0
+    },
+    "duplicate_id_analysis": {
+        "duplicate_id_groups": 0,
+        "records_with_duplicate_ids": 0,
+        "excess_duplicate_id_records": 0
+    },
+    "candidate_entity_records": 1614277,
+    "candidate_relationship_records": 2310379,
+    "unclassified_records": 0,
+    "relationship_endpoint_quality": [
+        {
+            "relationship_type": "Directorship",
+            "total_relationships": 845206,
+            "missing_sources": 0,
+            "missing_destinations": 0,
+            "multiple_sources": 0,
+            "multiple_destinations": 0,
+            "max_sources": 1,
+            "max_destinations": 1
+        },
+        {
+            "relationship_type": "Ownership",
+            "total_relationships": 667853,
+            "missing_sources": 0,
+            "missing_destinations": 0,
+            "multiple_sources": 0,
+            "multiple_destinations": 0,
+            "max_sources": 1,
+            "max_destinations": 1
+        },
+        {
+            "relationship_type": "Representation",
+            "total_relationships": 754867,
+            "missing_sources": 0,
+            "missing_destinations": 0,
+            "multiple_sources": 0,
+            "multiple_destinations": 0,
+            "max_sources": 1,
+            "max_destinations": 1
+        },
+        {
+            "relationship_type": "UnknownLink",
+            "total_relationships": 42453,
+            "missing_sources": 0,
+            "missing_destinations": 0,
+            "multiple_sources": 0,
+            "multiple_destinations": 0,
+            "max_sources": 1,
+            "max_destinations": 1
+        }
+    ]
+}

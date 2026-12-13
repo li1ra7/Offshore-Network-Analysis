@@ -1,0 +1,5 @@
+scale_percent,graph,vertices,edges
+5,directed,168686,114960
+5,structural_undirected,141901,94683
+10,directed,304920,229984
+10,structural_undirected,264108,189625

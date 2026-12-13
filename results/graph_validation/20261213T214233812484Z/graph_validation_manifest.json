@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "graph_manifest_sha256": "50cc0fc42ca5f24aa442945727aa5bee82479fa84ffc9bfc17aed4788853cbe4",
+  "analytics_manifest": "results/graph_analytics/20261205T104329353619Z/graph_analytics_manifest.json",
+  "benchmark_manifest": "results/graph_benchmark/reduced_20261213T212842419420Z_007a82be/graph_benchmark_manifest.json",
+  "q5_sql_sha256": "934e22e541005c0418a6d3ad644caa0ef6c2d53c32815154cf791859ba0f3e8f",
+  "input_counts": {
+    "vertices_directed": 1614277,
+    "edges_directed": 2310379,
+    "vertices_structural": 1595014,
+    "edges_undirected": 1899004
+  },
+  "checks_passed": 40,
+  "components": {
+    "component_count": 98065,
+    "largest_component": 310675,
+    "largest_component_share": 0.1947788546056649
+  },
+  "paper_doi": "10.1371/journal.pone.0248573",
+  "outputs": [
+    "figures/graph_validation/20261213T214233812484Z/centrality_agreement.png",
+    "figures/graph_validation/20261213T214233812484Z/graph_runtime_comparison.png",
+    "figures/graph_validation/20261213T214233812484Z/graph_throughput_comparison.png",
+    "results/graph_validation/20261213T214233812484Z/centrality_comparison_by_entity_type.csv",
+    "results/graph_validation/20261213T214233812484Z/graph_workload_scaling_analysis.csv",
+    "results/graph_validation/20261213T214233812484Z/q5_validated_top100.csv",
+    "results/graph_validation/20261213T214233812484Z/study_comparison.csv",
+    "results/graph_validation/20261213T214233812484Z/validation_checks.csv",
+    "results/graph_validation/20261213T214233812484Z/verified_graph_benchmark.csv"
+  ]
+}

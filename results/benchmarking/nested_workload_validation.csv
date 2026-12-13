@@ -1,0 +1,16 @@
+dataset,smaller_scale,larger_scale,missing_records,validation_passed
+vertices_directed_sample,25,50,0,True
+vertices_directed_sample,50,75,0,True
+vertices_directed_sample,75,100,0,True
+vertices_directed,25,50,0,True
+vertices_directed,50,75,0,True
+vertices_directed,75,100,0,True
+edges_directed,25,50,0,True
+edges_directed,50,75,0,True
+edges_directed,75,100,0,True
+vertices_structural,25,50,0,True
+vertices_structural,50,75,0,True
+vertices_structural,75,100,0,True
+edges_undirected,25,50,0,True
+edges_undirected,50,75,0,True
+edges_undirected,75,100,0,True

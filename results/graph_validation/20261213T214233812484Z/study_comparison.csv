@@ -1,0 +1,4 @@
+study,graph,vertices,edges,method
+Kejriwal (2021),"Panama Papers, simplified undirected",559433,657489,Class-level centrality and Spearman
+This project,"Offshore Leaks, structural undirected",1595014,1899004,"Structural degree, SQL agreement and weak components"
+This project,"Offshore Leaks, directed typed relationships",1614277,2310379,"Total degree versus PageRank, class-level Spearman and top-100 overlap"

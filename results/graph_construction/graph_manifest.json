@@ -1,0 +1,423 @@
+{
+  "notebook": "05_GraphFrames_Setup_and_Graph_Construction",
+  "status": "passed",
+  "validated_at_utc": "2026-12-05T08:25:38.873741+00:00",
+  "environment": {
+    "spark": "4.0.1",
+    "master": "local[2]",
+    "driver_memory": "4g",
+    "shuffle_partitions": "16",
+    "adaptive_execution": "true",
+    "java": "17.0.21.1",
+    "scala": "2.13.16",
+    "graphframes": "0.10.1",
+    "python": "3.13.18",
+    "checkpoint_dir": "/content/graph_checkpoints"
+  },
+  "smoke_test_out_degrees": {
+    "a": 2,
+    "b": 1
+  },
+  "source_manifest": "results/dataset_manifest.json",
+  "source_manifest_sha256": "a39a16db8b49a2ad6491f8b25a646507723e98c6eeb61b621af616851871d7dd",
+  "datasets": {
+    "vertices_directed": {
+      "path": "data/processed/vertices_directed.parquet",
+      "rows": 1614277,
+      "file_checksums": {
+        ".part-00000-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet.crc": "9d1a53b13bbc3074221f708839153252db126a51bcfa9bf86cf6c65f342379a7",
+        "part-00000-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet": "0ddfad6cbb88ee21b1a597c09e18d23b1ae1a1307e5365403267211c565ed1c6",
+        "part-00001-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet": "f6c64b80722ceace6250bb596c4a3b669bdb4431889d89156e52769f35467062",
+        ".part-00004-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet.crc": "354f19a10e8606a6be93793c20eb74e0972829ed050a83a33b5a2e243024491b",
+        ".part-00007-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet.crc": "cec9ec2f0b7c8f49d4a7adb37fc5a3cf76a3f5bd9a0ca5ff678d328b67ebf016",
+        ".part-00006-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet.crc": "d167507401ad28e6479c475e92214dd957a9919fcfa60b00937380f022faea46",
+        "part-00003-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet": "8fd0e1bf64a4d840cb72471ba2f9340c40a05ecf2387728b93b83ab4dbb280d1",
+        "part-00006-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet": "89cd7975062d4ca0b6fe09934fe829c314bbb00daab33a2d01c96d93688a13c4",
+        "._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+        ".part-00002-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet.crc": "bdafcd772e491f2f5ec30846567ea7bcd8a754f5d98096db5e4b103531097f2c",
+        ".part-00005-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet.crc": "b9c6c309cc80144b6f63f5cef6edfc13800ad8a2dc8e6bcccfddba38d8dfc233",
+        "part-00002-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet": "36187bf358cbec177b6c4a9379200672556193381b2f5c92feae51ecf8eee955",
+        "part-00005-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet": "8da93e7c8bdc9e4f3701a86ec8548a4c3025a175fd5c839480a155c4b9db737b",
+        ".part-00003-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet.crc": "843dcf5ea903e0f66fc1e143cf1a9459e32ce2b7e276565c79fa93a8e658cdf7",
+        "part-00004-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet": "ad4fb0d3e43128ed580f8288fd4ecf28e8d7c4d7b8b0b28b8c6eb0579b65ff25",
+        "part-00007-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet": "63c9966457a956e56edff5483fda35c4b982fc76eea0cdcd6cabfa8bcacc7375",
+        ".part-00001-9dd76d7e-23a1-47e2-9136-ceeabdaf7959-c000.snappy.parquet.crc": "80b4905dda050a90324afa5addb677c92d88f026115c9571e25a51588aacb16c",
+        "_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "entity_type",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "country",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "jurisdiction",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "publisher",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "incorporation_date",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "status",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "program",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "icij_id",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      }
+    },
+    "edges_directed": {
+      "path": "data/processed/edges_directed.parquet",
+      "rows": 2310379,
+      "file_checksums": {
+        ".part-00002-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet.crc": "5626086a24deb61698c6345191ebd5b8093e4f56a116130f79413bbebba97450",
+        ".part-00005-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet.crc": "b6407301983f4698e7baa8d41ebf947240d3d54077ac8877afd743b3a30309ce",
+        "part-00000-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet": "833279e435ae5183dae8933d21a11a6c489f6a05c920c66ddf3981613d2d3ea1",
+        ".part-00001-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet.crc": "e11b2c9edbd9728d197c85fe7b63bc1bee5cf23cb61bf321bf80072bcf614be7",
+        "part-00007-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet": "04a8038c8c88036d172cb3d4b7cc733788cba213d390d971c63b434228db6479",
+        "part-00003-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet": "1b32bbb371af0c44c0ed06e8cc0098618f6cd10b624982e50683afaa84c65913",
+        "part-00005-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet": "4c4b9e85e2da10c182c06e3d3324819e9572d98561f7486e235bd5075d960e57",
+        "part-00001-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet": "8df81ab699e565ef1b89f5fc2e627ed09cfd5ea9e77ed8e9cea5ad99d43e21c2",
+        "part-00004-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet": "9988fcc89fcc02564abcef9ebaf8b38cd6299f04da16e2799865492028a7db0d",
+        ".part-00004-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet.crc": "d1ccb8ac86026a30a65843ab754c7d7ade45c382f83bf3e75f87f9c091c82262",
+        "part-00006-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet": "b181179065352075a92c05f605474b4430b42dc833a8af2623de07c27a97f519",
+        "part-00002-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet": "db911b994cc77011ef86b966697dc22fb2bc449d779e858801d68c5007b718a4",
+        "._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+        ".part-00000-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet.crc": "7f64d7d2d6c70a05e5287c9873ad67116a0786e81171d167d713dc00ce7365d0",
+        ".part-00006-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet.crc": "026767af9004a06e6e7e1d9fee00a62170726b9ee58e896ea3d56a80970b07fd",
+        ".part-00007-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet.crc": "324680bdd76dd5380df8bf5c39ae2a08c74c972812f531a0fa581025984e61d1",
+        "_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".part-00003-d2d5cef1-991d-4da7-8e2b-125577a5e77f-c000.snappy.parquet.crc": "7b0d1b9886a3c66ad4ca0a594ef02f59362078bb19b2301ba7a28b5cc506d3ce"
+      },
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "dst",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "src",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "relationship_id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "relationship_type",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "role",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "publisher",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "start_date",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "end_date",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      }
+    },
+    "vertices_structural": {
+      "path": "data/processed/vertices_structural.parquet",
+      "rows": 1595014,
+      "file_checksums": {
+        "part-00005-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet": "bd25aa984480f8cf0c00d6299815a937873db1cbe261ce026ef0b1e5e971298c",
+        ".part-00004-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet.crc": "90341e5ef8b5c1c822343cd90da0e5b3ae1225510a5b19eb01b979f948d27092",
+        ".part-00007-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet.crc": "26eeae2b48073c322b28086e0293fac8edd4c9ca19f96d75aad2bac540758578",
+        "part-00006-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet": "09108202713d7e9f5129c0d4b31707fae580f5471cbb834c998ca5c12e0e2076",
+        "part-00000-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet": "9b3677640cd4d3ef7c7569539d5b5d09ee0b1627643dc2934d1681f55ae87f49",
+        ".part-00002-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet.crc": "6a04340d24a9c40298012bf0eb6a4c4fb3a92ab4682e4eca24a140e803ee0f81",
+        "part-00002-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet": "cc64c6c70918a3dc028bb83c9290aff9294c9c929a804469609bd42f1e7aaf66",
+        "._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+        "part-00001-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet": "c87709faac488328aec3c5524666b2477a3d11d9c53cdefb669d7df122ab00b5",
+        ".part-00006-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet.crc": "257259037137ca7d64016db3d3d7300a6d77d7c06ee473a0d9fec065a64cb4fb",
+        "part-00004-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet": "6ce4d930f4baf3aaa20a08e14334db52d0fec2e25b39b05024ed931a92477b56",
+        ".part-00003-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet.crc": "2d471377bc6ce6b27489af5529f6aab94ac4949d06e274dbaf282112d9ef6169",
+        ".part-00000-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet.crc": "2a312427a23fe420195a0900a89269874fe366fbc5146c4c5e1be42dd70e9259",
+        "part-00003-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet": "1b9264898cdcc1b2e1a86c50fe48c69a30157b0c368eef4904753a66828c970a",
+        ".part-00001-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet.crc": "7dfcbbeb662bb246f3b8bfe4765454d3f3d525ce091cb0ce29cf7bd89972786a",
+        ".part-00005-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet.crc": "f71f63ef2f59fddfcbae80d9f3afdf4f61cbcd6d8bc7ea09683ce71a8079960c",
+        "_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "part-00007-1708b331-1f53-496c-86e7-0b9272fed90b-c000.snappy.parquet": "0721e37fe695944240872441f7451c1077be7f9aba12c922ce46a174ba73eeb2"
+      },
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "entity_type",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "country",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "jurisdiction",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "publisher",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "incorporation_date",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "status",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "program",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "icij_id",
+            "type": {
+              "type": "array",
+              "elementType": "string",
+              "containsNull": true
+            },
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      }
+    },
+    "edges_undirected": {
+      "path": "data/processed/edges_undirected.parquet",
+      "rows": 1899004,
+      "file_checksums": {
+        ".part-00002-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet.crc": "333739550ea05ede7d631fd597444e14ac9581f63b9f97807e0a9b5d5a350363",
+        "part-00006-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet": "09b7f0e393e47c866829eb09e12f0e31365c9c0683ec0dd765cf263d408c42e6",
+        "part-00001-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet": "f073a7ab5914486afc46cedd5ee35aeb2042c6ef8bbdfb13d54880f1ca170e4c",
+        "part-00000-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet": "ac597783ecf09e5210ca6b9dacca4490b343e226caeb6bca6ebd39076e6693a5",
+        ".part-00003-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet.crc": "1aeb3eea289b870496ddc8c8840cc8bdeaa415c84ddd16383445033a51343a8d",
+        ".part-00007-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet.crc": "da993e1289fcef688454d5d5c3d0e6bc0c43f7999d5e938b2880ee10320424a2",
+        ".part-00006-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet.crc": "7ad5cda0d8d26aa833a5e28c67cdf82fdb34de15a944d974fc3b0e05a09622d3",
+        "part-00002-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet": "a665b16dc29d2114fae4e3a053aecdde34b82585e3c0d1ab97cde63c8182e13f",
+        ".part-00001-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet.crc": "e50c698018a419a6120618eb318c3b0ce1774481d0b028f195a9419e05814ae3",
+        "part-00004-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet": "0b1a9798ad33b53234e1302f14fea3315985a067b6ef49d953e47a9c4d8b9da3",
+        "part-00007-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet": "e1099978a6008530ac7f1e4d2ecdb4b31269d7910c6f08e8c5204b67181c9562",
+        "part-00005-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet": "852b85318003edd250dad1699cd0482c15851b1f25298bf740c1b5e5643557a5",
+        "._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+        ".part-00005-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet.crc": "a0f0e7e5a5c009606b5d81916e5fbeb04ab8112d16317ac656b3dcc0385c2ce5",
+        "part-00003-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet": "ba458dce2fd2bb904b902ee61eed41642202d57a2b5c67562a1ad36f7ff9de7c",
+        ".part-00000-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet.crc": "d1edc1e5f43eb2d71e05c4b5a1f793dd520a34eb0a4d1117fee81be3035d2b54",
+        "_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        ".part-00004-9cfcbdaf-18b6-4e9f-bb70-ef1274b55a98-c000.snappy.parquet.crc": "a3032bd8e673d83ffdef1c4a631dee841285601a35c307cdd9e40777d5671135"
+      },
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "src",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "dst",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      }
+    }
+  },
+  "graphs": {
+    "directed": {
+      "vertices": "vertices_directed",
+      "edges": "edges_directed",
+      "checks": {
+        "null_vertex_ids": 0,
+        "duplicate_vertex_ids": 0,
+        "null_edge_keys_or_types": 0,
+        "missing_endpoint_ids": 0,
+        "isolated_vertices": 19263,
+        "self_loop_rows": 0,
+        "duplicate_relationship_ids": 0
+      }
+    },
+    "structural_undirected": {
+      "vertices": "vertices_structural",
+      "edges": "edges_undirected",
+      "checks": {
+        "null_vertex_ids": 0,
+        "duplicate_vertex_ids": 0,
+        "null_edge_keys_or_types": 0,
+        "missing_endpoint_ids": 0,
+        "isolated_vertices": 0,
+        "self_loop_rows": 0,
+        "noncanonical_pair_rows": 0,
+        "duplicate_pair_rows": 0,
+        "non_self_loop_pair_differences": 0
+      }
+    }
+  }
+}

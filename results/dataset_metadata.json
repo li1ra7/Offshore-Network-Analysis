@@ -1,0 +1,11 @@
+{
+    "dataset_name": "ICIJ Offshore Leaks",
+    "provider": "OpenSanctions",
+    "snapshot_id": "20261129130024-ivv",
+    "source_url": "https://data.opensanctions.org/artifacts/icij_offshoreleaks/20261129130024-ivv/entities.ftm.json",
+    "download_date": "2026-11-30T09:28:56.546562+00:00",
+    "filename": "entities.ftm.json",
+    "file_size_bytes": 1855395405,
+    "file_size_gib": 1.728,
+    "sha256": "d7ac2252b350b3c43b9ad8275c7ec2057ff77eec40fb957fcb66efd38e461f59"
+}

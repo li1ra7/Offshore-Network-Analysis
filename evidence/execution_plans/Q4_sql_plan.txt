@@ -1,0 +1,76 @@
+== Parsed Logical Plan ==
+CTE [expanded]
+:  +- 'SubqueryAlias expanded
+:     +- 'Project ['relationship_id, 'TRIM('publisher_value) AS leak_source#629]
+:        +- 'Generate 'EXPLODE('publisher), false, p, ['publisher_value]
+:           +- 'UnresolvedRelation [edges_directed], [], false
++- 'Sort ['relationship_count DESC NULLS LAST, 'leak_source ASC NULLS FIRST], true
+   +- 'Aggregate ['leak_source], ['leak_source, 'COUNT(distinct 'relationship_id) AS relationship_count#628]
+      +- 'Filter (isnotnull('leak_source) AND NOT ('leak_source = ))
+         +- 'UnresolvedRelation [expanded], [], false
+
+== Analyzed Logical Plan ==
+leak_source: string, relationship_count: bigint
+WithCTE
+:- CTERelationDef 1, false
+:  +- SubqueryAlias expanded
+:     +- Project [relationship_id#26, trim(publisher_value#630, None) AS leak_source#629]
+:        +- Generate explode(publisher#29), false, p, [publisher_value#630]
+:           +- SubqueryAlias edges_directed
+:              +- View (`edges_directed`, [dst#24, src#25, relationship_id#26, relationship_type#27, role#28, publisher#29, start_date#30, end_date#31])
+:                 +- Relation [dst#24,src#25,relationship_id#26,relationship_type#27,role#28,publisher#29,start_date#30,end_date#31] parquet
++- Sort [relationship_count#628L DESC NULLS LAST, leak_source#629 ASC NULLS FIRST], true
+   +- Aggregate [leak_source#629], [leak_source#629, count(distinct relationship_id#26) AS relationship_count#628L]
+      +- Filter (isnotnull(leak_source#629) AND NOT (leak_source#629 = ))
+         +- SubqueryAlias expanded
+            +- CTERelationRef 1, true, [relationship_id#26, leak_source#629], false, false
+
+== Optimized Logical Plan ==
+Sort [relationship_count#628L DESC NULLS LAST, leak_source#629 ASC NULLS FIRST], true
++- Aggregate [leak_source#629], [leak_source#629, count(distinct relationship_id#26) AS relationship_count#628L]
+   +- Project [relationship_id#26, trim(publisher_value#630, None) AS leak_source#629]
+      +- Filter (isnotnull(trim(publisher_value#630, None)) AND NOT (trim(publisher_value#630, None) = ))
+         +- Generate explode(publisher#29), [1], false, p, [publisher_value#630]
+            +- Project [relationship_id#26, publisher#29]
+               +- Filter ((size(publisher#29, false) > 0) AND isnotnull(publisher#29))
+                  +- Relation [dst#24,src#25,relationship_id#26,relationship_type#27,role#28,publisher#29,start_date#30,end_date#31] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   ResultQueryStage 3
+   +- *(4) Sort [relationship_count#628L DESC NULLS LAST, leak_source#629 ASC NULLS FIRST], true, 0
+      +- AQEShuffleRead coalesced
+         +- ShuffleQueryStage 2
+            +- Exchange rangepartitioning(relationship_count#628L DESC NULLS LAST, leak_source#629 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=9150]
+               +- *(3) HashAggregate(keys=[leak_source#629], functions=[count(distinct relationship_id#26)], output=[leak_source#629, relationship_count#628L])
+                  +- AQEShuffleRead coalesced
+                     +- ShuffleQueryStage 1
+                        +- Exchange hashpartitioning(leak_source#629, 16), ENSURE_REQUIREMENTS, [plan_id=9120]
+                           +- *(2) HashAggregate(keys=[leak_source#629], functions=[partial_count(distinct relationship_id#26)], output=[leak_source#629, count#636L])
+                              +- *(2) HashAggregate(keys=[leak_source#629, relationship_id#26], functions=[], output=[leak_source#629, relationship_id#26])
+                                 +- AQEShuffleRead coalesced
+                                    +- ShuffleQueryStage 0
+                                       +- Exchange hashpartitioning(leak_source#629, relationship_id#26, 16), ENSURE_REQUIREMENTS, [plan_id=9073]
+                                          +- *(1) HashAggregate(keys=[leak_source#629, relationship_id#26], functions=[], output=[leak_source#629, relationship_id#26])
+                                             +- *(1) Project [relationship_id#26, trim(publisher_value#630, None) AS leak_source#629]
+                                                +- *(1) Filter (isnotnull(trim(publisher_value#630, None)) AND NOT (trim(publisher_value#630, None) = ))
+                                                   +- *(1) Generate explode(publisher#29), [relationship_id#26], false, [publisher_value#630]
+                                                      +- *(1) Filter ((size(publisher#29, false) > 0) AND isnotnull(publisher#29))
+                                                         +- *(1) ColumnarToRow
+                                                            +- FileScan parquet [relationship_id#26,publisher#29] Batched: true, DataFilters: [(size(publisher#29, false) > 0), isnotnull(publisher#29)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/edges_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(publisher)], ReadSchema: struct<relationship_id:string,publisher:array<string>>
++- == Initial Plan ==
+   Sort [relationship_count#628L DESC NULLS LAST, leak_source#629 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(relationship_count#628L DESC NULLS LAST, leak_source#629 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=9033]
+      +- HashAggregate(keys=[leak_source#629], functions=[count(distinct relationship_id#26)], output=[leak_source#629, relationship_count#628L])
+         +- Exchange hashpartitioning(leak_source#629, 16), ENSURE_REQUIREMENTS, [plan_id=9030]
+            +- HashAggregate(keys=[leak_source#629], functions=[partial_count(distinct relationship_id#26)], output=[leak_source#629, count#636L])
+               +- HashAggregate(keys=[leak_source#629, relationship_id#26], functions=[], output=[leak_source#629, relationship_id#26])
+                  +- Exchange hashpartitioning(leak_source#629, relationship_id#26, 16), ENSURE_REQUIREMENTS, [plan_id=9026]
+                     +- HashAggregate(keys=[leak_source#629, relationship_id#26], functions=[], output=[leak_source#629, relationship_id#26])
+                        +- Project [relationship_id#26, trim(publisher_value#630, None) AS leak_source#629]
+                           +- Filter (isnotnull(trim(publisher_value#630, None)) AND NOT (trim(publisher_value#630, None) = ))
+                              +- Generate explode(publisher#29), [relationship_id#26], false, [publisher_value#630]
+                                 +- Filter ((size(publisher#29, false) > 0) AND isnotnull(publisher#29))
+                                    +- FileScan parquet [relationship_id#26,publisher#29] Batched: true, DataFilters: [(size(publisher#29, false) > 0), isnotnull(publisher#29)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/content/offshore_processed/edges_directed.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(publisher)], ReadSchema: struct<relationship_id:string,publisher:array<string>>
+

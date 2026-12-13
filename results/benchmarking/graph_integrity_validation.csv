@@ -1,0 +1,9 @@
+scale_pct,graph_type,missing_sources,missing_destinations,validation_passed
+25,directed,0,0,True
+25,structural,0,0,True
+50,directed,0,0,True
+50,structural,0,0,True
+75,directed,0,0,True
+75,structural,0,0,True
+100,directed,0,0,True
+100,structural,0,0,True

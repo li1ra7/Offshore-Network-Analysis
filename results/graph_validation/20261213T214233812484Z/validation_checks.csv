@@ -1,0 +1,41 @@
+check,actual,expected,passed
+Directed degree ID differences,0,0,True
+Structural degree ID differences,0,0,True
+PageRank ID differences,0,0,True
+Component membership ID differences,0,0,True
+Invalid directed degree rows,0,0,True
+Sum of in_degree,2310379,2310379,True
+Sum of out_degree,2310379,2310379,True
+Invalid PageRank scores,0,0,True
+Null component labels,0,0,True
+Component size differences,0,0,True
+Noncanonical component IDs,0,0,True
+Structural edges crossing component labels,0,0,True
+Full structural degree differences vs SQL incidence,0,0,True
+Structural degree sum,3798008,3798008,True
+Q5 distinct ID count,100,100,True
+Q5 output row count,100,100,True
+Q5 degree differences vs GraphFrames,0,0,True
+Entities above Q5 cutoff omitted from Q5,0,0,True
+Entities below the GraphFrames top-100 cutoff in Q5,0,0,True
+Degree and PageRank class differences,0,0,True
+Paired directed entities,1614277,1614277,True
+Top-100 class overlap counts match Colab 06,True,True,True
+Graph benchmark missing or extra trial keys,0,0,True
+Graph benchmark duplicate trial keys,0,0,True
+Graph benchmark unsuccessful trials,0,0,True
+Graph benchmark invalid runtime,0,0,True
+Graph benchmark incorrect graph assignments,0,0,True
+Total benchmark executions,24,24,True
+Total measured executions,18,18,True
+Total warm-up executions,6,6,True
+Inconsistent vertex or edge counts within benchmark workload,0,0,True
+directed: increasing edge counts,True,True,True
+directed: nondecreasing vertex counts,True,True,True
+structural_undirected: increasing edge counts,True,True,True
+structural_undirected: nondecreasing vertex counts,True,True,True
+Graph benchmark summary rows,6,6,True
+Published summary rows,6,6,True
+Measured trials per group,True,True,True
+Notebook 7 median_seconds discrepancies,0,0,True
+Notebook 7 edges_per_second_at_median discrepancies,0,0,True
