@@ -1,0 +1,38 @@
+{
+    "timestamp_utc": "2026-12-14T00:05:12.920935+00:00",
+    "environment": "VS Code",
+    "operating_system": "Windows",
+    "python_version": "3.12.10",
+    "spark_version": "4.0.1",
+    "spark_master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": 8,
+    "dataset": "ICIJ Offshore Leaks demonstration subset",
+    "vertices": 14221,
+    "edges": 10000,
+    "sql_dataframe_differences": {
+        "dataframe": 0,
+        "sql": 0
+    },
+    "duplicate_vertices": 0,
+    "missing_endpoints": 0,
+    "observed_degree_sum": 20000,
+    "expected_degree_sum": 20000,
+    "pagerank_iterations": 20,
+    "pagerank_reset_probability": 0.15,
+    "pagerank_records": 14221,
+    "pagerank_demo_elapsed_seconds": 20.756975500000408,
+    "validation_checks": {
+        "Dataset vertex count": true,
+        "Dataset edge count": true,
+        "SQL and DataFrame equivalence": true,
+        "Unique vertex identifiers": true,
+        "Graph endpoint integrity": true,
+        "Degree sum consistency": true,
+        "PageRank vertex coverage": true,
+        "PageRank score validity": true
+    },
+    "passed_checks": 8,
+    "total_checks": 8,
+    "status": "passed"
+}
